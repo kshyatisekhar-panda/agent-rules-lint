@@ -1,0 +1,9 @@
+{
+  "name": "messy-repo",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run"
+  }
+}

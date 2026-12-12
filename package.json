@@ -1,0 +1,51 @@
+{
+  "name": "agent-rules-lint",
+  "version": "0.1.0",
+  "description": "Lint the instruction files AI coding agents read: CLAUDE.md, AGENTS.md, Copilot instructions, Cursor rules. Finds leaked secrets, dead paths, missing scripts, size limits and conflicting rules.",
+  "license": "MIT",
+  "author": "Kshyatisekhar Panda",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kshyatisekhar-panda/agent-rules-lint.git"
+  },
+  "keywords": [
+    "claude-code",
+    "agents-md",
+    "codex",
+    "github-copilot",
+    "cursor",
+    "lint",
+    "ai-agents",
+    "claude-md"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "agent-rules-lint": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint:self": "node dist/cli.js ."
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}
