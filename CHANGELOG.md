@@ -4,6 +4,14 @@ All notable changes to this project are written down here. The format follows [K
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+### Added
+
+* A Claude Code plugin in `plugin/`. The `/agent-rules-lint:check` skill lints the project and proposes fixes, and a hook warns Claude right after it writes or edits an instruction file.
+* A plugin marketplace file, so the plugin installs with `/plugin install agent-rules-lint --marketplace kshyatisekhar-panda/agent-rules-lint`.
+* `--hook` mode in the CLI, which reads a Claude Code hook event from stdin.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
@@ -15,5 +23,6 @@ All notable changes to this project are written down here. The format follows [K
 * `.agent-rules-lint.json` for rule levels, ignored paths and size limits, plus disable comments.
 * A demo repo in `examples/messy-repo`.
 
-[Unreleased]: https://github.com/kshyatisekhar-panda/agent-rules-lint/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/kshyatisekhar-panda/agent-rules-lint/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/kshyatisekhar-panda/agent-rules-lint/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kshyatisekhar-panda/agent-rules-lint/releases/tag/v0.1.0

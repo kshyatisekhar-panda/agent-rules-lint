@@ -53,6 +53,16 @@ npx github:kshyatisekhar-panda/agent-rules-lint path/to/repo --strict
 
 Exit codes: `0` no errors, `1` problems found, `2` bad usage or config.
 
+### In Claude Code
+
+Install the plugin:
+
+```
+/plugin install agent-rules-lint --marketplace kshyatisekhar-panda/agent-rules-lint
+```
+
+Then run `/agent-rules-lint:check`, or just ask Claude to review your CLAUDE.md. The plugin also adds a hook: whenever Claude writes or edits an instruction file, it lints the project and tells Claude what is wrong with that file in the same turn. See [plugin/README.md](plugin/README.md) for exactly what it runs and reads.
+
 ### In GitHub Actions
 
 ```yaml
@@ -170,7 +180,7 @@ console.log(format(result, 'text'));
 ```bash
 npm install
 npm test          # vitest
-npm run build     # compiles to dist/, which is committed for the GitHub Action
+npm run build     # compiles to dist/ and plugin/dist/, both committed for the Action and the plugin
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
