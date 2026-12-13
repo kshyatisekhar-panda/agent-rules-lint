@@ -1,0 +1,15 @@
+{
+  "name": "agent-rules-lint",
+  "description": "Agent Rules Lint: a linter for CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules.",
+  "owner": {
+    "name": "Kshyatisekhar Panda",
+    "url": "https://github.com/kshyatisekhar-panda"
+  },
+  "plugins": [
+    {
+      "name": "agent-rules-lint",
+      "source": "./plugin",
+      "description": "Lint CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules, and warn Claude right after it edits one."
+    }
+  ]
+}

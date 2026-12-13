@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { hookResponse, readStdin } from './hook.js';
 import { lint } from './lint.js';
 import { format } from './report.js';
 import { rules } from './rules/index.js';
@@ -14,6 +15,7 @@ Options
   --strict                     Exit with 1 on warnings too, not only on errors.
   --list                       List the instruction files found and stop.
   --rules                      List the rules and stop.
+  --hook                       Claude Code hook mode: read the event from stdin.
   -v, --version                Print the version.
   -h, --help                   Show this help.
 
@@ -31,8 +33,7 @@ export function main(argv, write = (s) => process.stdout.write(`${s}\n`)) {
             return 0;
         }
         else if (a === '-v' || a === '--version') {
-            const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-            write(pkg.version);
+            write(version());
             return 0;
         }
         else if (a === '--rules') {
@@ -82,6 +83,18 @@ export function main(argv, write = (s) => process.stdout.write(`${s}\n`)) {
     const failing = result.findings.filter((f) => strict || f.severity === 'error');
     return failing.length ? 1 : 0;
 }
+/** From package.json in the repo, or plugin.json when running inside the Claude Code plugin. */
+function version() {
+    for (const rel of ['../package.json', '../.claude-plugin/plugin.json']) {
+        try {
+            return JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8')).version;
+        }
+        catch {
+            /* try the next one */
+        }
+    }
+    return 'unknown';
+}
 // Run only when executed, not when imported by the tests. realpath follows the npm bin symlink.
 function invokedDirectly() {
     if (!process.argv[1])
@@ -93,5 +106,18 @@ function invokedDirectly() {
         return false;
     }
 }
-if (invokedDirectly())
-    process.exitCode = main(process.argv.slice(2));
+if (invokedDirectly()) {
+    if (process.argv.includes('--hook')) {
+        // Always exit 0: problems go back to Claude as context, never as a failed hook.
+        readStdin()
+            .then((raw) => {
+            const out = hookResponse(raw);
+            if (out)
+                process.stdout.write(`${out}\n`);
+        })
+            .catch(() => { });
+    }
+    else {
+        process.exitCode = main(process.argv.slice(2));
+    }
+}

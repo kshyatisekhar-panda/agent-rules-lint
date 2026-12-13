@@ -1,0 +1,28 @@
+{
+  "name": "agent-rules-lint",
+  "displayName": "Agent Rules Lint",
+  "version": "0.2.0",
+  "description": "Checks CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules for leaked secrets, broken imports, dead paths, missing scripts and conflicting rules, and warns Claude right after it edits one.",
+  "author": {
+    "name": "Kshyatisekhar Panda",
+    "url": "https://kshyatisekhar-panda.vercel.app"
+  },
+  "homepage": "https://github.com/kshyatisekhar-panda/agent-rules-lint",
+  "repository": "https://github.com/kshyatisekhar-panda/agent-rules-lint",
+  "license": "MIT",
+  "keywords": [
+    "claude-md",
+    "agents-md",
+    "lint",
+    "instructions",
+    "copilot",
+    "cursor",
+    "codex"
+  ],
+  "icon": "./assets/icon.png",
+  "network": {
+    "hosts": []
+  },
+  "documentationUrl": "https://github.com/kshyatisekhar-panda/agent-rules-lint/blob/main/plugin/README.md",
+  "supportUrl": "https://github.com/kshyatisekhar-panda/agent-rules-lint/issues"
+}
