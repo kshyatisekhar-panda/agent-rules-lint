@@ -22,7 +22,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: dist and plugin are up to date
-        run: git diff --exit-code -- dist plugin || (echo "Run npm run build and commit dist/ and plugin/." && exit 1)
+        run: git diff --exit-code -- dist plugins || (echo "Run npm run build and commit dist/ and plugins/." && exit 1)
       - name: The demo repo still fails
         run: "! node dist/cli.js examples/messy-repo"
 

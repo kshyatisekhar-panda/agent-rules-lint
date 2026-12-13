@@ -1,8 +1,8 @@
 {
-  "name": "agent-rules-lint",
-  "displayName": "Agent Rules Lint",
-  "version": "0.2.0",
-  "description": "Checks CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules for leaked secrets, broken imports, dead paths, missing scripts and conflicting rules, and warns Claude right after it edits one.",
+  "name": "agent-rules-lint-auto",
+  "displayName": "Agent Rules Lint (automatic)",
+  "version": "0.3.0",
+  "description": "The full Agent Rules Lint: runs the bundled linter with Node and adds a hook that warns Claude right after it edits CLAUDE.md, AGENTS.md, Copilot instructions or Cursor rules.",
   "author": {
     "name": "Kshyatisekhar Panda",
     "url": "https://kshyatisekhar-panda.vercel.app"
@@ -19,7 +19,6 @@
     "cursor",
     "codex"
   ],
-  "icon": "./assets/icon.png",
   "network": {
     "hosts": []
   },

@@ -4,6 +4,17 @@ All notable changes to this project are written down here. The format follows [K
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
+### Added
+
+* `agent-rules-lint`, a plugin with no code for the Claude plugin directory. Its skill gives Claude the same checks, done with Read, Grep, Glob and LS.
+
+### Changed
+
+* The plugin with the hook is now `agent-rules-lint-auto`, in `plugins/agent-rules-lint-auto`. Install it with `/plugin install agent-rules-lint-auto --marketplace kshyatisekhar-panda/agent-rules-lint`.
+* The marketplace lists both plugins. Plugin icons moved to `.claude-plugin/icon.png`.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added
@@ -23,6 +34,7 @@ All notable changes to this project are written down here. The format follows [K
 * `.agent-rules-lint.json` for rule levels, ignored paths and size limits, plus disable comments.
 * A demo repo in `examples/messy-repo`.
 
-[Unreleased]: https://github.com/kshyatisekhar-panda/agent-rules-lint/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/kshyatisekhar-panda/agent-rules-lint/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/kshyatisekhar-panda/agent-rules-lint/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/kshyatisekhar-panda/agent-rules-lint/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kshyatisekhar-panda/agent-rules-lint/releases/tag/v0.1.0
