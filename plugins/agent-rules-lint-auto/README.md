@@ -1,4 +1,4 @@
-# Agent Rules Lint for Claude Code
+# Agent Rules Lint (automatic) for Claude Code
 
 Keeps the files your coding agents read honest. It checks `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `GEMINI.md`, and Cursor, Windsurf and Cline rules for leaked secrets, `@imports` that load nothing, dead paths, `npm run` commands for scripts that do not exist, files past the size an agent reads, package manager mismatches and rules that contradict each other.
 
@@ -7,19 +7,21 @@ Keeps the files your coding agents read honest. It checks `CLAUDE.md`, `AGENTS.m
 In Claude Code:
 
 ```
-/plugin install agent-rules-lint --marketplace kshyatisekhar-panda/agent-rules-lint
+/plugin install agent-rules-lint-auto --marketplace kshyatisekhar-panda/agent-rules-lint
 ```
 
 On versions before 2.1.275, add the marketplace first:
 
 ```
 /plugin marketplace add kshyatisekhar-panda/agent-rules-lint
-/plugin install agent-rules-lint@agent-rules-lint
+/plugin install agent-rules-lint-auto@agent-rules-lint
 ```
+
+This is the full version, with a hook and the bundled linter. For a version with no code at all, install `agent-rules-lint` from the same marketplace, or from the Claude plugin directory once it is listed.
 
 ## What you get
 
-* **`/agent-rules-lint:check [folder]`** runs the linter on the project, explains each problem and proposes fixes. Claude also uses it on its own when you ask to review or clean up your CLAUDE.md or agent rules.
+* **`/agent-rules-lint-auto:check [folder]`** runs the linter on the project, explains each problem and proposes fixes. Claude also uses it on its own when you ask to review or clean up your CLAUDE.md or agent rules.
 * **A hook that runs after Claude writes or edits a file.** When the file is an agent instruction file, the plugin lints the project and tells Claude about problems in that file, so a broken path or a leaked key is caught in the same turn. Edits to any other file are ignored.
 
 ## What it runs, reads and sends

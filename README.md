@@ -55,13 +55,14 @@ Exit codes: `0` no errors, `1` problems found, `2` bad usage or config.
 
 ### In Claude Code
 
-Install the plugin:
+There are two plugins in this repository's marketplace. Pick one.
 
-```
-/plugin install agent-rules-lint --marketplace kshyatisekhar-panda/agent-rules-lint
-```
+| Plugin | What it does | Install |
+| --- | --- | --- |
+| [agent-rules-lint](plugins/agent-rules-lint/README.md) | A skill with the same checks, done by Claude with its own file tools. No code, no hooks. This is the version for the Claude plugin directory. | `/plugin install agent-rules-lint --marketplace kshyatisekhar-panda/agent-rules-lint` |
+| [agent-rules-lint-auto](plugins/agent-rules-lint-auto/README.md) | Runs this linter with Node, and adds a hook that checks an instruction file the moment Claude edits it. Needs Node 20. | `/plugin install agent-rules-lint-auto --marketplace kshyatisekhar-panda/agent-rules-lint` |
 
-Then run `/agent-rules-lint:check`, or just ask Claude to review your CLAUDE.md. The plugin also adds a hook: whenever Claude writes or edits an instruction file, it lints the project and tells Claude what is wrong with that file in the same turn. See [plugin/README.md](plugin/README.md) for exactly what it runs and reads.
+Then run `/agent-rules-lint:check` (or `/agent-rules-lint-auto:check`), or just ask Claude to review your CLAUDE.md.
 
 ### In GitHub Actions
 
@@ -180,7 +181,7 @@ console.log(format(result, 'text'));
 ```bash
 npm install
 npm test          # vitest
-npm run build     # compiles to dist/ and plugin/dist/, both committed for the Action and the plugin
+npm run build     # compiles to dist/ and plugins/agent-rules-lint-auto/dist/, both committed
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

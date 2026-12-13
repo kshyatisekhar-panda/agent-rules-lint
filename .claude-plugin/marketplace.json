@@ -1,6 +1,6 @@
 {
   "name": "agent-rules-lint",
-  "description": "Agent Rules Lint: a linter for CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules.",
+  "description": "Agent Rules Lint: checks for CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules.",
   "owner": {
     "name": "Kshyatisekhar Panda",
     "url": "https://github.com/kshyatisekhar-panda"
@@ -8,8 +8,13 @@
   "plugins": [
     {
       "name": "agent-rules-lint",
-      "source": "./plugin",
-      "description": "Lint CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules, and warn Claude right after it edits one."
+      "source": "./plugins/agent-rules-lint",
+      "description": "Ask Claude to audit your agent instruction files. Instructions only, no code."
+    },
+    {
+      "name": "agent-rules-lint-auto",
+      "source": "./plugins/agent-rules-lint-auto",
+      "description": "Runs the bundled linter with Node and checks an instruction file the moment Claude edits it."
     }
   ]
 }

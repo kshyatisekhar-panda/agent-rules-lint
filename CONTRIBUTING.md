@@ -14,7 +14,7 @@ npm test
 1. Open an issue first for a new rule, so we can agree it catches a real mistake.
 2. Add a test for the case you fix, in `tests/`. The tests build small repos in a temp folder with `run()` from `tests/helpers.ts`.
 3. Run `npm run typecheck`, `npm test` and `npm run build`.
-4. Commit the rebuilt `dist/` and `plugin/dist/` folders. The GitHub Action and the Claude Code plugin run straight from them, and CI fails if they are out of date.
+4. Commit the rebuilt `dist/` and `plugins/agent-rules-lint-auto/dist/` folders. The GitHub Action and the automatic plugin run straight from them. If you change a rule, update `plugins/agent-rules-lint/skills/check/rules.md` too, since the directory plugin describes the checks in words, and CI fails if they are out of date.
 5. Add a line to `CHANGELOG.md` under Unreleased.
 
 ## Rules for rules

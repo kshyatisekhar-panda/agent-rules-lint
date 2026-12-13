@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const from = join(root, 'dist');
-const to = join(root, 'plugin', 'dist');
+const to = join(root, 'plugins', 'agent-rules-lint-auto', 'dist');
 
 rmSync(to, { recursive: true, force: true });
 
@@ -27,7 +27,7 @@ for (const file of walk(from)) {
 }
 
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-const manifestPath = join(root, 'plugin', '.claude-plugin', 'plugin.json');
+const manifestPath = join(root, 'plugins', 'agent-rules-lint-auto', '.claude-plugin', 'plugin.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 if (manifest.version !== pkg.version) {
   manifest.version = pkg.version;
